@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הערכות ליבה חיצוניות – אותה תמונה, שתי עיניים</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2333;
+    --border: #2a3045;
+    --accent: #4f8ef7;
+    --accent2: #a78bfa;
+    --gold: #f4b942;
+    --green: #34d399;
+    --red: #f87171;
+    --teal: #2dd4bf;
+    --text: #e8ecf4;
+    --text-muted: #9aa3bc;
+    --text-dim: #6b7590;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: linear-gradient(135deg, #141828 0%, #1a2040 50%, #141828 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 32px 32px;
+    position: relative; overflow: hidden;
+  }
+  .header::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(45,212,191,0.07) 0%, transparent 70%);
+  }
+  .header-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .course-tag {
+    display: inline-block;
+    background: rgba(45,212,191,0.12);
+    color: var(--teal);
+    border: 1px solid rgba(45,212,191,0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 800; line-height: 1.25; margin-bottom: 10px;
+    background: linear-gradient(135deg, #e8ecf4, #a0b0d0);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .header p { color: var(--text-muted); font-size: 15px; line-height: 1.65; max-width: 620px; }
+
+  /* ─── NAV ─── */
+  .steps-nav {
+    max-width: 900px; margin: 28px auto 0;
+    display: flex; gap: 8px; padding: 0 32px; flex-wrap: wrap;
+  }
+  .step-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 18px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 30px; color: var(--text-muted);
+    font-family: 'Heebo', sans-serif; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all .2s;
+  }
+  .step-btn.active { background: var(--teal); border-color: var(--teal); color: #0f1117; }
+  .step-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .step-btn.active .step-num { background: rgba(0,0,0,0.2); }
+
+  /* ─── MAIN ─── */
+  .main { max-width: 900px; margin: 0 auto; padding: 32px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── CARDS ─── */
+  .info-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .info-card h3 {
+    font-size: 13px; font-weight: 700; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;
+  }
+  .info-card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+  .section-title {
+    font-size: 18px; font-weight: 800; color: var(--text);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after { content:''; flex:1; height:1px; background: var(--border); }
+
+  /* ─── INTRO GRID ─── */
+  .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  @media(max-width:600px){ .intro-grid { grid-template-columns: 1fr; } }
+
+  .dim-ext-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+  @media(max-width:600px){ .dim-ext-cards { grid-template-columns: 1fr; } }
+
+  .dim-ext-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; border-right: 3px solid;
+  }
+  .dim-ext-card:nth-child(1) { border-right-color: var(--teal); }
+  .dim-ext-card:nth-child(2) { border-right-color: var(--gold); }
+  .dim-ext-card .label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .dim-ext-card .title-he { font-size: 15px; font-weight: 700; color: var(--text); }
+  .dim-ext-card .title-en { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+  .dim-ext-card .poles {
+    display: flex; gap: 8px; margin-top: 8px;
+  }
+  .pole {
+    flex: 1; padding: 8px 10px; border-radius: 8px;
+    font-size: 12px; font-weight: 600; text-align: center;
+  }
+  .pole.pos { background: rgba(52,211,153,0.1); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+  .pole.neg { background: rgba(248,113,113,0.1); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
+  .pole-arrow { display: flex; align-items: center; color: var(--text-muted); font-size: 16px; }
+
+  /* ─── PROGRESS ─── */
+  .progress-wrap { margin-bottom: 24px; }
+  .progress-label { font-size: 12px; color: var(--text); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .progress-track { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--teal); border-radius: 2px; transition: width .4s ease; }
+
+  /* ─── SCENARIO CARD ─── */
+  .scenario-wrapper { position: relative; min-height: 340px; }
+  .scenario-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    margin-bottom: 20px;
+    animation: fadeUp .35s ease both;
+  }
+  .scenario-num {
+    font-size: 11px; font-weight: 700; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .scenario-context {
+    font-size: 11px; font-weight: 600; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;
+  }
+  .scenario-situation {
+    font-size: 17px; font-weight: 700; color: var(--text);
+    line-height: 1.5; margin-bottom: 6px;
+  }
+  .scenario-detail {
+    font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px;
+  }
+
+  .choice-prompt {
+    font-size: 13px; font-weight: 600; color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:560px){ .choices { grid-template-columns: 1fr; } }
+
+  .choice-btn {
+    background: var(--surface2); border: 2px solid var(--border);
+    border-radius: 12px; padding: 16px;
+    cursor: pointer; text-align: right;
+    font-family: 'Heebo', sans-serif;
+    transition: all .2s;
+    position: relative;
+  }
+  .choice-btn:hover { border-color: var(--teal); }
+  .choice-btn.selected-trust {
+    border-color: var(--green);
+    background: rgba(52,211,153,0.07);
+  }
+  .choice-btn.selected-cynical {
+    border-color: var(--red);
+    background: rgba(248,113,113,0.07);
+  }
+  .choice-letter {
+    font-size: 10px; font-weight: 800; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+  }
+  .choice-text { font-size: 14px; color: var(--text); line-height: 1.55; }
+  .choice-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-style: italic; }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 28px; border-radius: 10px;
+    font-family: 'Heebo', sans-serif; font-size: 15px; font-weight: 700;
+    cursor: pointer; border: none; transition: all .2s;
+  }
+  .btn-primary { background: var(--teal); color: #0f1117; box-shadow: 0 4px 16px rgba(45,212,191,0.25); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(45,212,191,0.35); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+  .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ─── RESULTS ─── */
+  .result-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden; margin-bottom: 24px;
+  }
+  .result-half {
+    padding: 28px 24px; text-align: center;
+  }
+  .result-half.trust { border-left: 1px solid var(--border); }
+  .result-half-icon { font-size: 36px; margin-bottom: 12px; }
+  .result-half-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .result-half-count { font-size: 52px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+  .result-half-sub { font-size: 12px; color: var(--text-muted); }
+  .result-half.trust .result-half-label { color: var(--green); }
+  .result-half.trust .result-half-count { color: var(--green); }
+  .result-half.cynical .result-half-label { color: var(--red); }
+  .result-half.cynical .result-half-count { color: var(--red); }
+
+  .tendency-bar-wrap {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px; margin-bottom: 24px;
+  }
+  .tendency-label-row {
+    display: flex; justify-content: space-between;
+    font-size: 12px; font-weight: 700; margin-bottom: 10px;
+  }
+  .tendency-label-row .t { color: var(--green); }
+  .tendency-label-row .c { color: var(--red); }
+  .tendency-track {
+    height: 14px; background: rgba(248,113,113,0.2);
+    border-radius: 7px; overflow: hidden; margin-bottom: 14px;
+    position: relative;
+  }
+  .tendency-fill {
+    height: 100%; background: var(--green);
+    border-radius: 7px; transition: width 1.2s cubic-bezier(.4,0,.2,1);
+  }
+  .tendency-desc {
+    font-size: 14px; color: var(--text-muted); line-height: 1.65;
+    padding: 16px; background: var(--surface2); border-radius: 10px;
+  }
+
+  /* ─── SCENARIO REVIEW ─── */
+  .review-cards { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .review-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 20px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 12px; align-items: center;
+  }
+  .review-situation { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .review-choice { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .review-badge {
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .review-badge.trust { background: rgba(52,211,153,0.15); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+  .review-badge.cynical { background: rgba(248,113,113,0.15); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+
+  /* ─── REFLECTION ─── */
+  .reflection-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px; margin-bottom: 24px;
+  }
+  .reflection-box h3 { font-size: 15px; font-weight: 700; color: var(--teal); margin-bottom: 8px; }
+  .reflection-box p { font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 16px; }
+  .reflection-q {
+    font-size: 14px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.55;
+  }
+  textarea {
+    width: 100%; background: var(--surface2);
+    border: 1px solid var(--border); border-radius: 10px;
+    color: var(--text); font-family: 'Heebo', sans-serif;
+    font-size: 14px; line-height: 1.65; padding: 14px;
+    resize: vertical; min-height: 90px;
+    transition: border-color .2s; direction: rtl;
+  }
+  textarea:focus { outline: none; border-color: var(--teal); }
+  textarea::placeholder { color: var(--text-muted); }
+
+  /* ─── CONNECT BOX ─── */
+  .connect-box {
+    background: linear-gradient(135deg, rgba(79,142,247,0.08), rgba(45,212,191,0.08));
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; margin-bottom: 24px;
+  }
+  .connect-box h3 { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+  .connect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:560px){ .connect-grid { grid-template-columns: 1fr; } }
+  .connect-item {
+    background: var(--surface); border-radius: 10px; padding: 14px;
+    border: 1px solid var(--border);
+  }
+  .connect-item .ci-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .connect-item .ci-label.inner { color: var(--accent); }
+  .connect-item .ci-label.outer { color: var(--teal); }
+  .connect-item p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(14px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .4s ease both; }
+  .fade-up-d1 { animation-delay:.06s; }
+  .fade-up-d2 { animation-delay:.12s; }
+  .fade-up-d3 { animation-delay:.18s; }
+
+  .alert {
+    background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3);
+    border-radius: 10px; padding: 12px 16px;
+    font-size: 13px; color: var(--red);
+    margin-bottom: 16px; display: none;
+  }
+  .alert.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="course-tag">אישיות בעולם העבודה · ד"ר הדס הרמתי</div>
+    <h1>הערכות ליבה חיצוניות<br>אותה תמונה, שתי עיניים</h1>
+    <p>כיצד אנו מפרשים את המציאות הארגונית — האם נוטים לאמון או לציניות, להזדמנות או לאיום?</p>
+  </div>
+</div>
+
+<div class="steps-nav">
+  <button class="step-btn active" id="nav-0" onclick="goTo(0)">
+    <span class="step-num">1</span> מה זה אומר?
+  </button>
+  <button class="step-btn" id="nav-1" onclick="goTo(1)">
+    <span class="step-num">2</span> הפעילות
+  </button>
+  <button class="step-btn" id="nav-2" onclick="goTo(2)">
+    <span class="step-num">3</span> שיקוף ורפלקציה
+  </button>
+</div>
+
+<div class="main">
+
+  <!-- ══════════ SECTION 0: INTRO ══════════ -->
+  <div class="section active" id="sec-0">
+
+    <div class="intro-grid fade-up">
+      <div class="info-card">
+        <h3>מה הן הערכות ליבה חיצוניות?</h3>
+        <p>בעוד שהערכות ליבה פנימיות (CSE) עוסקות בתפיסת <strong style="color:var(--text)">העצמי</strong> — הערכות ליבה חיצוניות עוסקות בתפיסת <strong style="color:var(--text)">האחר והעולם</strong>. אלו הן אמונות יסוד עמוקות שמשמשות כ"פילטר" לפרשנות הסביבה.</p>
+      </div>
+      <div class="info-card">
+        <h3>הקשר לעולם העבודה</h3>
+        <p>אותו אירוע ארגוני יכול להתפרש באופן שונה לחלוטין — בהתאם לנטיית הפרשנות של העובד/ת. הפרשנות משפיעה על מוטיבציה, שיתוף פעולה, שביעות רצון ועוד.</p>
+      </div>
+    </div>
+
+    <div class="section-title fade-up fade-up-d1">שני הממדים</div>
+
+    <div class="dim-ext-cards fade-up fade-up-d1">
+      <div class="dim-ext-card">
+        <div class="label">ממד 1</div>
+        <div class="title-he">תפיסת אחרים</div>
+        <div class="title-en">Trust vs. Cynicism</div>
+        <p style="font-size:13px; color:var(--text-muted); line-height:1.55; margin-bottom:10px;">עד כמה העובד/ת תופס/ת את האנשים סביבו/ה — עמיתים, מנהלים, הארגון — כהגונים, בעלי כוונות טובות וראויים לאמון?</p>
+        <div class="poles">
+          <div class="pole pos">אמון בסיסי</div>
+          <div class="pole-arrow">↔</div>
+          <div class="pole neg">ציניות וחשדנות</div>
+        </div>
+      </div>
+      <div class="dim-ext-card">
+        <div class="label">ממד 2</div>
+        <div class="title-he">תפיסת העולם</div>
+        <div class="title-en">Opportunity vs. Threat</div>
+        <p style="font-size:13px; color:var(--text-muted); line-height:1.55; margin-bottom:10px;">עד כמה העובד/ת תופס/ת את הסביבה הארגונית כמקום של הזדמנויות לצמיחה, לעומת תפיסתה כסביבה מאיימת שבה עדיף להיות זהיר/ה?</p>
+        <div class="poles">
+          <div class="pole pos">עולם של הזדמנויות</div>
+          <div class="pole-arrow">↔</div>
+          <div class="pole neg">עולם של איומים</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card fade-up fade-up-d2" style="margin-bottom:28px; border-right: 3px solid var(--teal);">
+      <h3>חשוב לדעת</h3>
+      <p>אין פרשנות "נכונה" ו"לא נכונה". שתי הנטיות מתפקדות כהתאמות — לפעמים ציניות מגנה, לפעמים אמון פותח דלתות. המטרה היא <strong style="color:var(--text)">מודעות</strong> לדפוס שלנו, ולא שיפוטו.</p>
+    </div>
+
+    <div class="btn-group fade-up fade-up-d3">
+      <button class="btn btn-primary" onclick="goTo(1)">המשך לפעילות ←</button>
+    </div>
+  </div>
+
+  <!-- ══════════ SECTION 1: SCENARIOS ══════════ -->
+  <div class="section" id="sec-1">
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>בחר/י את הפרשנות שקופצת לך ראשונה — בכל התרחישים אין תשובה נכונה או שגויה</span>
+        <span id="progress-text">0 / 4</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="alert" id="choice-alert">יש לבחור פרשנות לפני שממשיכים.</div>
+
+    <div id="scenario-area"></div>
+
+    <div class="btn-group" style="margin-top:8px;">
+      <button class="btn btn-primary" id="next-btn" onclick="nextScenario()" disabled>המשך ←</button>
+      <button class="btn btn-secondary" onclick="goTo(0)">← חזור</button>
+    </div>
+  </div>
+
+  <!-- ══════════ SECTION 2: RESULTS ══════════ -->
+  <div class="section" id="sec-2">
+    <div id="results-area"></div>
+  </div>
+
+</div>
+
+<script>
+const scenarios = [
+  {
+    num: 1,
+    context: "סיטואציה בעבודה",
+    situation: "המנהל/ת שלך מבקש/ת פגישה דחופה — ולא מסביר/ה למה",
+    detail: "אתה/את מקבל/ת הודעה: \"בוא/י אלי לפגישה היום בשעה 14:00, יש משהו שאני רוצה לדון בו.\" שום הסבר נוסף.",
+    a: { text: "כנראה יש הזדמנות חדשה או משהו שרוצים לשתף אותי בו", sub: "אמון / הזדמנות", type: "trust" },
+    b: { text: "משהו לא בסדר — אולי זה קשור אליי או למשהו שעשיתי", sub: "חשש / איום", type: "cynical" }
+  },
+  {
+    num: 2,
+    context: "סיטואציה בעבודה",
+    situation: "עמית/ה קרוב/ה לא ענה/תה לאימייל שלך כבר שלושה ימים",
+    detail: "שלחת הודעה שדרשה תגובה. גם תזכורת שנייה נשארה ללא מענה. בדרך כלל הוא/היא מגיב/ה מהר.",
+    a: { text: "בטח עמוס/ה מאוד בימים האלה — יגיב/תגיב כשיתפנה/תתפנה", sub: "אמון / הבנה", type: "trust" },
+    b: { text: "מתעלם/ת ממני בכוונה, אולי יש משהו שאני לא יודע/ת עליו", sub: "חשד / חשש", type: "cynical" }
+  },
+  {
+    num: 3,
+    context: "סיטואציה בעבודה",
+    situation: "המנהל/ת הודיע/ה לך ישירות שאתה/את מוביל/ה פרויקט חדש ומאתגר",
+    detail: "בשיחה אישית המנהל/ת אמר/ה: \"החלטתי שאת/ה תוביל/י את הפרויקט החדש.\" לא הייתה התייעצות מראש ולא הוצגה סיבה.",
+    a: { text: "רואים אותי כמסוגל/ת — זו הוכחה שסומכים עליי", sub: "אמון / הזדמנות", type: "trust" },
+    b: { text: "מנסים להעמיס עליי, אולי רוצים להרחיק אותי מהתפקיד הנוכחי", sub: "חשד / איום", type: "cynical" }
+  },
+  {
+    num: 4,
+    context: "סיטואציה בעבודה",
+    situation: "הנהלה הודיעה על שינוי מדיניות — ללא התייעצות עם הצוות",
+    detail: "הגיע מייל לכל העובדים/ות: החל מחודש הבא תשתנה שיטת הדיווח. לא הייתה שיחה מקדימה.",
+    a: { text: "ההנהלה ראתה צורך אמיתי ופעלה לפי שיקולים שאינם תמיד גלויים לנו", sub: "אמון / קבלה", type: "trust" },
+    b: { text: "שוב לא מרגישים שאנחנו שותפים — מכלים אותנו, לא מכבדים", sub: "ציניות / איום", type: "cynical" }
+  }
+];
+
+let currentScenario = 0;
+const answers = [];
+
+function renderScenario(idx) {
+  const s = scenarios[idx];
+  const area = document.getElementById('scenario-area');
+  area.innerHTML = `
+    <div class="scenario-card">
+      <div class="scenario-num">תרחיש ${s.num} מתוך ${scenarios.length}</div>
+      <div class="scenario-context">${s.context}</div>
+      <div class="scenario-situation">${s.situation}</div>
+      <div class="scenario-detail">${s.detail}</div>
+      <div class="choice-prompt">איזו מחשבה קופצת לך ראשונה?</div>
+      <div class="choices">
+        <div class="choice-btn" id="choice-a" onclick="selectChoice('a')">
+          <div class="choice-letter">א׳</div>
+          <div class="choice-text">${s.a.text}</div>
+          <div class="choice-sub">${s.a.sub}</div>
+        </div>
+        <div class="choice-btn" id="choice-b" onclick="selectChoice('b')">
+          <div class="choice-letter">ב׳</div>
+          <div class="choice-text">${s.b.text}</div>
+          <div class="choice-sub">${s.b.sub}</div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('next-btn').disabled = true;
+  document.getElementById('choice-alert').classList.remove('show');
+}
+
+function selectChoice(choice) {
+  const s = scenarios[currentScenario];
+  const selected = choice === 'a' ? s.a : s.b;
+  const other = choice === 'a' ? 'b' : 'a';
+
+  // Reset both buttons visually
+  const btnA = document.getElementById('choice-a');
+  const btnB = document.getElementById('choice-b');
+  btnA.className = 'choice-btn';
+  btnB.className = 'choice-btn';
+  btnA.style.opacity = '1';
+  btnB.style.opacity = '1';
+
+  // Apply selection
+  document.getElementById('choice-' + choice).classList.add('selected-' + selected.type);
+  document.getElementById('choice-' + other).style.opacity = '0.45';
+
+  // Store or update answer
+  answers[currentScenario] = { type: selected.type, text: selected.text, situation: s.situation };
+
+  document.getElementById('next-btn').disabled = false;
+  document.getElementById('next-btn').textContent = currentScenario < scenarios.length - 1 ? 'תרחיש הבא ←' : 'ראה/י שיקוף ←';
+}
+
+function nextScenario() {
+  if (answers[currentScenario] === undefined) {
+    document.getElementById('choice-alert').classList.add('show');
+    return;
+  }
+  currentScenario++;
+  const pct = (currentScenario / scenarios.length) * 100;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = currentScenario + ' / ' + scenarios.length;
+
+  if (currentScenario < scenarios.length) {
+    renderScenario(currentScenario);
+  } else {
+    renderResults();
+    goTo(2);
+  }
+}
+
+function goTo(idx) {
+  document.querySelectorAll('.section').forEach((s, i) => s.classList.toggle('active', i === idx));
+  document.querySelectorAll('.step-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderResults() {
+  const trustCount = answers.filter(a => a.type === 'trust').length;
+  const cynicalCount = answers.filter(a => a.type === 'cynical').length;
+  const trustPct = Math.round((trustCount / scenarios.length) * 100);
+
+  const tendencyText = getTendencyText(trustCount);
+
+  let html = `
+    <div class="section-title fade-up">השיקוף שלך</div>
+
+    <div class="result-visual fade-up">
+      <div class="result-half trust">
+        <div class="result-half-icon">🤝</div>
+        <div class="result-half-label">אמון / הזדמנות</div>
+        <div class="result-half-count">${trustCount}</div>
+        <div class="result-half-sub">מתוך ${scenarios.length} תרחישים</div>
+      </div>
+      <div class="result-half cynical">
+        <div class="result-half-icon">🔍</div>
+        <div class="result-half-label">ציניות / איום</div>
+        <div class="result-half-count">${cynicalCount}</div>
+        <div class="result-half-sub">מתוך ${scenarios.length} תרחישים</div>
+      </div>
+    </div>
+
+    <div class="tendency-bar-wrap fade-up fade-up-d1">
+      <div class="tendency-label-row">
+        <span class="t">← נטייה לאמון ולהזדמנות</span>
+        <span class="c">נטייה לציניות ולאיום →</span>
+      </div>
+      <div class="tendency-track">
+        <div class="tendency-fill" id="tend-fill" style="width:0%"></div>
+      </div>
+      <div class="tendency-desc">${tendencyText}</div>
+    </div>
+
+    <div class="section-title fade-up fade-up-d1">מה בחרת/י בכל תרחיש</div>
+    <div class="review-cards fade-up fade-up-d1">
+  `;
+
+  answers.forEach((a, i) => {
+    html += `
+      <div class="review-card">
+        <div>
+          <div class="review-situation">${scenarios[i].situation}</div>
+          <div class="review-choice">"${a.text}"</div>
+        </div>
+        <div class="review-badge ${a.type}">${a.type === 'trust' ? 'אמון / הזדמנות' : 'ציניות / איום'}</div>
+      </div>
+    `;
+  });
+
+  html += `</div>`;
+
+  // Reflection
+  html += `
+    <div class="reflection-box fade-up fade-up-d2">
+      <h3>🪞 רפלקציה אישית</h3>
+      <p>הפעילות לא מודדת "נכון" ו"לא נכון" — היא מזמינה אותך להכיר את הנטייה הטבעית שלך לפרש מצבים ארגוניים.</p>
+      <div class="reflection-q">האם הדפוס שראית כאן מוכר לך? חשוב/י על סיטואציה אמיתית מחייך — וכתוב/י בקצרה: מה הייתה הסיטואציה, איזו פרשנות נתת לה, וכיצד פרשנות זו השפיעה על האופן שבו פעלת.</div>
+      <textarea id="reflection-text" placeholder="תאר/י את הסיטואציה, הפרשנות שנתת לה, והאופן שבו פעלת..."></textarea>
+    </div>
+  `;
+
+  // Connect to inner
+  html += `
+    <div class="connect-box fade-up fade-up-d3">
+      <h3>🔗 הקשר בין הערכות ליבה פנימיות וחיצוניות</h3>
+      <p style="font-size:13px; color:var(--text-muted); line-height:1.6; margin-bottom:14px;">הערכות ליבה פנימיות וחיצוניות פועלות יחד כמערכת פרשנות שלמה:</p>
+      <div class="connect-grid">
+        <div class="connect-item">
+          <div class="ci-label inner">פנימי — CSE גבוה</div>
+          <p>"אני מסוגל/ת" + "העולם הוא מקום הזדמנויות" ← ניגש/ת לאתגרים מתוך ביטחון</p>
+        </div>
+        <div class="connect-item">
+          <div class="ci-label outer">חיצוני — אמון גבוה</div>
+          <p>"אנשים בדרך כלל הגונים" + "הסביבה תומכת" ← שיתוף פעולה ופתיחות</p>
+        </div>
+        <div class="connect-item">
+          <div class="ci-label inner" style="color:var(--red)">פנימי — CSE נמוך</div>
+          <p>"אני לא בטוח/ה ביכולותיי" + "הסביבה מאיימת" ← נסיגה, הגנתיות</p>
+        </div>
+        <div class="connect-item">
+          <div class="ci-label outer" style="color:var(--red)">חיצוני — ציניות גבוהה</div>
+          <p>"אי אפשר לסמוך על אחרים" + "הארגון מנצל" ← בידוד ומחסומים</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-group fade-up fade-up-d3">
+      <button class="btn btn-secondary" onclick="resetActivity()">← נסה/י שוב</button>
+    </div>
+  `;
+
+  document.getElementById('results-area').innerHTML = html;
+
+  setTimeout(() => {
+    const fill = document.getElementById('tend-fill');
+    if (fill) fill.style.width = trustPct + '%';
+  }, 150);
+}
+
+function getTendencyText(trustCount) {
+  if (trustCount === 4) return "בכל ארבעת התרחישים בחרת/י בפרשנות של אמון והזדמנות. נטייה חזקה לראות את הסביבה הארגונית כתומכת וכאנשים בעלי כוונות טובות — נטייה שמקלה על שיתוף פעולה ופתיחות.";
+  if (trustCount === 3) return "ברוב התרחישים בחרת/י בפרשנות של אמון. נטייה ברורה לראות את הסביבה בחיוב, עם מעט עמדות זהירות — שילוב מאוזן יחסית.";
+  if (trustCount === 2) return "פיצול שווה — שני תרחישים לכל כיוון. ייתכן שהנטייה שלך תלויה הקשר: בחלק מהמצבים את/ה פותח/ת, בחלק זהיר/ה יותר. שים/י לב לאילו סיטואציות גרמו לכל תגובה.";
+  if (trustCount === 1) return "ברוב התרחישים בחרת/י בפרשנות של זהירות וחשד. נטייה לראות בסביבה הארגונית אלמנטים של איום — דפוס שעשוי לגרום לתשישות ולקושי בשיתוף פעולה.";
+  return "בכל ארבעת התרחישים בחרת/י בפרשנות של זהירות וחשד. נטייה חזקה לפרש את הסביבה הארגונית כמאיימת — כדאי לשאול האם הנטייה הזו מגינה, או לעיתים גם חוסמת הזדמנויות.";
+}
+
+function resetActivity() {
+  currentScenario = 0;
+  answers.length = 0;
+  document.getElementById('prog-fill').style.width = '0%';
+  document.getElementById('progress-text').textContent = '0 / 4';
+  renderScenario(0);
+  goTo(1);
+}
+
+// Init
+renderScenario(0);
+</script>
+</body>
+</html>
