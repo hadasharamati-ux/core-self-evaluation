@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הערכות ליבה עצמיות – אבחון עצמי</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2333;
+    --border: #2a3045;
+    --accent: #4f8ef7;
+    --accent2: #a78bfa;
+    --gold: #f4b942;
+    --green: #34d399;
+    --red: #f87171;
+    --text: #e8ecf4;
+    --text-muted: #7a8299;
+    --text-dim: #4a5168;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: linear-gradient(135deg, #141828 0%, #1a2040 50%, #141828 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 32px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(79,142,247,0.08) 0%, transparent 70%);
+  }
+  .header-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .course-tag {
+    display: inline-block;
+    background: rgba(79,142,247,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(79,142,247,0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #e8ecf4, #a0b0d0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .header p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 600px;
+  }
+
+  /* ─── NAV STEPS ─── */
+  .steps-nav {
+    max-width: 900px;
+    margin: 28px auto 0;
+    display: flex;
+    gap: 8px;
+    padding: 0 32px;
+    flex-wrap: wrap;
+  }
+  .step-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 18px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: var(--text-muted);
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .step-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .step-btn.done {
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .step-num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .step-btn.active .step-num { background: rgba(255,255,255,0.25); }
+
+  /* ─── MAIN ─── */
+  .main { max-width: 900px; margin: 0 auto; padding: 32px; }
+
+  /* ─── SECTIONS ─── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── INTRO ─── */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  @media(max-width:600px){ .intro-grid { grid-template-columns: 1fr; } }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .info-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .info-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+  .dim-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  @media(max-width:600px){ .dim-cards { grid-template-columns: 1fr; } }
+
+  .dim-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    border-right: 3px solid;
+  }
+  .dim-card:nth-child(1) { border-right-color: #4f8ef7; }
+  .dim-card:nth-child(2) { border-right-color: #a78bfa; }
+  .dim-card:nth-child(3) { border-right-color: #34d399; }
+  .dim-card:nth-child(4) { border-right-color: #f4b942; }
+
+  .dim-card .label { font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .dim-card .title-he { font-size: 15px; font-weight: 700; color: var(--text); }
+  .dim-card .title-en { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .dim-card .desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ─── QUESTIONNAIRE ─── */
+  .q-scale-header {
+    display: grid;
+    grid-template-columns: 1fr repeat(5, 48px);
+    gap: 6px;
+    align-items: center;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .q-scale-header .scale-label {
+    font-size: 11px; font-weight: 700; color: var(--text-dim);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .q-row {
+    display: grid;
+    grid-template-columns: 1fr repeat(5, 48px);
+    gap: 6px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(42,48,69,0.5);
+    transition: background .15s;
+  }
+  .q-row:hover { background: rgba(79,142,247,0.03); }
+  .q-row.reversed .q-text::after {
+    content: ' *';
+    color: var(--accent2);
+    font-size: 12px;
+  }
+
+  .q-num { font-size: 12px; font-weight: 700; color: var(--text-dim); }
+  .q-text { font-size: 14px; color: var(--text); line-height: 1.55; }
+
+  .radio-cell {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .radio-cell input[type=radio] { display: none; }
+  .radio-cell label {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 13px; font-weight: 600;
+    color: var(--text-dim);
+    transition: all .15s;
+  }
+  .radio-cell input:checked + label {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(79,142,247,0.4);
+  }
+  .radio-cell label:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .q-note {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin: 12px 0 20px;
+    padding: 10px 14px;
+    background: rgba(167,139,250,0.07);
+    border-radius: 8px;
+    border-right: 2px solid var(--accent2);
+  }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(79,142,247,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(79,142,247,0.4); }
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ─── RESULTS ─── */
+  .result-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(79,142,247,0.1) 0%, transparent 70%);
+  }
+  .result-hero .score-label {
+    font-size: 13px; font-weight: 700; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .score-number {
+    font-size: 72px; font-weight: 900; line-height: 1;
+    margin-bottom: 6px;
+  }
+  .score-range {
+    font-size: 13px; color: var(--text-dim); margin-bottom: 16px;
+  }
+  .score-band {
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .score-band.high { background: rgba(52,211,153,0.15); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+  .score-band.mid  { background: rgba(244,185,66,0.15); color: var(--gold); border: 1px solid rgba(244,185,66,0.3); }
+  .score-band.low  { background: rgba(248,113,113,0.15); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+
+  .score-desc { font-size: 15px; color: var(--text-muted); line-height: 1.65; max-width: 560px; margin: 0 auto; }
+
+  /* ─── DIM BARS ─── */
+  .dim-results { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+  @media(max-width:600px){ .dim-results { grid-template-columns: 1fr; } }
+
+  .dim-result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .dr-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .dr-name { font-size: 14px; font-weight: 700; }
+  .dr-name-en { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+  .dr-score { font-size: 22px; font-weight: 800; }
+
+  .bar-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s cubic-bezier(.4,0,.2,1);
+  }
+  .dr-feedback { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+
+  /* ─── IMPLICATIONS ─── */
+  .implication-section { margin-bottom: 24px; }
+  .section-title {
+    font-size: 18px; font-weight: 800; color: var(--text);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after {
+    content:''; flex:1; height:1px; background: var(--border);
+  }
+
+  .implication-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media(max-width:600px){ .implication-grid { grid-template-columns: 1fr; } }
+
+  .impl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .impl-icon { font-size: 26px; margin-bottom: 10px; }
+  .impl-topic { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .impl-high, .impl-low {
+    font-size: 13px; line-height: 1.55;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+  .impl-high {
+    background: rgba(52,211,153,0.07);
+    border-right: 2px solid var(--green);
+    color: var(--text-muted);
+  }
+  .impl-low {
+    background: rgba(248,113,113,0.07);
+    border-right: 2px solid var(--red);
+    color: var(--text-muted);
+  }
+  .impl-tag {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .impl-tag.h { color: var(--green); }
+  .impl-tag.l { color: var(--red); }
+
+  /* ─── PERSONAS ─── */
+  .persona-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  @media(max-width:600px){ .persona-row { grid-template-columns: 1fr; } }
+
+  .persona-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .persona-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .persona-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .persona-avatar.high { background: rgba(52,211,153,0.15); }
+  .persona-avatar.low  { background: rgba(248,113,113,0.15); }
+  .persona-name { font-size: 15px; font-weight: 700; }
+  .persona-sub { font-size: 12px; color: var(--text-dim); }
+
+  .scenario {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  .scenario-title { font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .scenario-text { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+  /* ─── NORM BOX ─── */
+  .norm-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 24px;
+    display: flex; gap: 20px; align-items: center;
+    flex-wrap: wrap;
+  }
+  .norm-stat { text-align: center; flex: 1; min-width: 100px; }
+  .norm-val { font-size: 28px; font-weight: 800; color: var(--accent); }
+  .norm-label { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-wrap { margin-bottom: 20px; }
+  .progress-track {
+    height: 4px; background: var(--border); border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent); border-radius: 2px;
+    transition: width .3s ease;
+  }
+  .progress-label {
+    font-size: 12px; color: var(--text-dim); margin-bottom: 6px;
+    display: flex; justify-content: space-between;
+  }
+
+  /* ─── ALERT ─── */
+  .alert {
+    background: rgba(248,113,113,0.1);
+    border: 1px solid rgba(248,113,113,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--red);
+    margin-bottom: 16px;
+    display: none;
+  }
+  .alert.show { display: block; }
+
+  .norm-divider { width: 1px; height: 50px; background: var(--border); flex-shrink: 0; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(16px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .4s ease both; }
+  .fade-up-d1 { animation-delay:.05s; }
+  .fade-up-d2 { animation-delay:.1s; }
+  .fade-up-d3 { animation-delay:.15s; }
+  .fade-up-d4 { animation-delay:.2s; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="course-tag">אישיות בעולם העבודה · ד"ר הדס הרמתי</div>
+    <h1>הערכות ליבה פנימיות<br>Core Self-Evaluations</h1>
+    <p>אבחון עצמי מבוסס שאלון Judge et al. — גלו את דפוסי הפרשנות שמעצבים את חוויית העבודה שלכם</p>
+  </div>
+</div>
+
+<div class="steps-nav">
+  <button class="step-btn active" id="nav-0" onclick="goTo(0)">
+    <span class="step-num">1</span> הכרת המושג
+  </button>
+  <button class="step-btn" id="nav-1" onclick="goTo(1)">
+    <span class="step-num">2</span> השאלון
+  </button>
+  <button class="step-btn" id="nav-2" onclick="goTo(2)">
+    <span class="step-num">3</span> תוצאות ומשוב
+  </button>
+</div>
+
+<div class="main">
+
+  <!-- ══════════ SECTION 0: INTRO ══════════ -->
+  <div class="section active" id="sec-0">
+
+    <div class="intro-grid fade-up">
+      <div class="info-card">
+        <h3>מהן הערכות ליבה?</h3>
+        <p>קבוצה של תפיסות יסוד בסיסיות שאדם מחזיק כלפי עצמו. הן פועלות כ"משקפיים" שדרכן אנו מפרשים את הסיטואציות שאנו נתקלים בהן ביום-יום.</p>
+      </div>
+      <div class="info-card">
+        <h3>מה הקשר לעבודה?</h3>
+        <p>הערכות ליבה גבוהות קשורות לשביעות רצון גבוהה יותר בעבודה, פרשנות חיובית של אתגרים, ופחות נטייה להתנהגויות פוגעניות (CWB) — גם כשהסביבה אינה משתנה.</p>
+      </div>
+    </div>
+
+    <div class="section-title fade-up fade-up-d1">ארבעת הממדים</div>
+
+    <div class="dim-cards fade-up fade-up-d2">
+      <div class="dim-card">
+        <div class="label">ממד 1</div>
+        <div class="title-he">הערכה עצמית</div>
+        <div class="title-en">Self-Esteem</div>
+        <div class="desc">ההערכה הכוללת של האדם את ערכו האישי. האם אני ראוי? האם אני "בסדר" ביסודי?</div>
+      </div>
+      <div class="dim-card">
+        <div class="label">ממד 2</div>
+        <div class="title-he">חוללות עצמית כללית</div>
+        <div class="title-en">Generalized Self-Efficacy</div>
+        <div class="desc">האמונה ביכולת הכללית להתמודד עם אתגרים ומשימות מגוונות — לא רק בתחום ספציפי.</div>
+      </div>
+      <div class="dim-card">
+        <div class="label">ממד 3</div>
+        <div class="title-he">מיקוד שליטה</div>
+        <div class="title-en">Locus of Control</div>
+        <div class="desc">האמונה שתוצאות חיינו נובעות מבחירותינו ומעשינו — ולא מגורל, מזל או כוחות חיצוניים.</div>
+      </div>
+      <div class="dim-card">
+        <div class="label">ממד 4</div>
+        <div class="title-he">יציבות רגשית</div>
+        <div class="title-en">Emotional Stability</div>
+        <div class="desc">הנטייה לשמור על שקט פנימי ולא לחוות חרדה, כעס ודכדוך בתגובה לאירועי יומיום.</div>
+      </div>
+    </div>
+
+    <div class="norm-box fade-up fade-up-d3">
+      <div class="norm-stat">
+        <div class="norm-val">3.8–4.0</div>
+        <div class="norm-label">ממוצע אוכלוסייה</div>
+      </div>
+      <div class="norm-divider"></div>
+      <div class="norm-stat">
+        <div class="norm-val">0.47–0.59</div>
+        <div class="norm-label">סטיית תקן</div>
+      </div>
+      <div class="norm-divider"></div>
+      <div class="norm-stat" style="flex:2; text-align:right;">
+        <div style="font-size:13px; color:var(--text-muted); line-height:1.6;">
+          הנורמות מבוססות על מחקרי Judge et al. (2003). ציון גבוה מ-4.0 מעיד על הערכות ליבה מעל הממוצע; ציון נמוך מ-3.6 — מתחת לממוצע.
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-group fade-up fade-up-d4">
+      <button class="btn btn-primary" onclick="goTo(1)">
+        המשך לשאלון ←
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════ SECTION 1: QUESTIONNAIRE ══════════ -->
+  <div class="section" id="sec-1">
+
+    <div class="q-note" style="margin-bottom:20px; background:rgba(52,211,153,0.07); border-right-color: var(--green); color: var(--text-muted);">
+      🔒 &nbsp;<strong style="color:var(--green)">השאלון אנונימי לחלוטין.</strong> התשובות לא נשמרות ולא מועברות לאף גורם. המשוב מוצג לך בלבד.
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>יש למלא את כל 12 הפריטים</span>
+        <span id="answered-count">0 / 12</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="alert" id="incomplete-alert">יש למלא את כל 12 הפריטים לפני שממשיכים.</div>
+
+    <div class="q-scale-header">
+      <div></div>
+      <div class="scale-label">מאוד<br>לא מסכים</div>
+      <div class="scale-label">לא<br>מסכים</div>
+      <div class="scale-label">לא<br>בטוח</div>
+      <div class="scale-label">מסכים</div>
+      <div class="scale-label">מאוד<br>מסכים</div>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div class="q-note" style="margin-top:16px; font-size:12px; color:var(--text-dim);">
+      * פריטים המסומנים בכוכבית (2, 4, 6, 8, 10, 12) מחושבים בהיפוך ציון בעת עיבוד התוצאות.
+    </div>
+
+    <div class="btn-group" style="margin-top:24px;">
+      <button class="btn btn-primary" onclick="calcScore()">חשב תוצאות ←</button>
+      <button class="btn btn-secondary" onclick="goTo(0)">← חזור</button>
+    </div>
+  </div>
+
+  <!-- ══════════ SECTION 2: RESULTS ══════════ -->
+  <div class="section" id="sec-2">
+    <div id="results-content"></div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  { text: "יש לי ביטחון שאוכל להצליח במה שאני ראוי לו בחיים", reversed: false, dim: 0 },
+  { text: "לפעמים, אני מדוכא", reversed: true, dim: 3 },
+  { text: "כאשר אני מנסה, באופן כללי אני מצליח", reversed: false, dim: 1 },
+  { text: "לפעמים כשאני נכשל במשהו, אני מרגיש חסר ערך", reversed: true, dim: 0 },
+  { text: "באופן כללי, אני משלים משימות בהצלחה", reversed: false, dim: 1 },
+  { text: "לפעמים אני לא מרגיש שאני בשליטה בעבודה", reversed: true, dim: 2 },
+  { text: "באופן כללי אני מרוצה מעצמי", reversed: false, dim: 0 },
+  { text: "יש לי ספקות בקשר לכישורים שלי", reversed: true, dim: 1 },
+  { text: "יש לי השפעה רבה על מה שקורה בחיי", reversed: false, dim: 2 },
+  { text: "אני לא מרגיש בשליטה בנוגע להצלחה בקריירה", reversed: true, dim: 2 },
+  { text: "אני מסוגל להתמודד עם רוב הבעיות שלי", reversed: false, dim: 1 },
+  { text: "ישנם זמנים שבהם דברים נראים עגומים וחסרי תקווה בעיני", reversed: true, dim: 3 },
+];
+
+const dimInfo = [
+  { name: "הערכה עצמית", en: "Self-Esteem", color: "#4f8ef7" },
+  { name: "חוללות עצמית", en: "Generalized Self-Efficacy", color: "#a78bfa" },
+  { name: "מיקוד שליטה", en: "Locus of Control", color: "#34d399" },
+  { name: "יציבות רגשית", en: "Emotional Stability", color: "#f4b942" },
+];
+
+// Build questions
+const container = document.getElementById('questions-container');
+questions.forEach((q, i) => {
+  const row = document.createElement('div');
+  row.className = 'q-row' + (q.reversed ? ' reversed' : '');
+  row.innerHTML = `
+    <div>
+      <div class="q-num">${i+1}.</div>
+      <div class="q-text">${q.text}</div>
+    </div>
+    ${[1,2,3,4,5].map(v => `
+      <div class="radio-cell">
+        <input type="radio" name="q${i}" id="q${i}_${v}" value="${v}" onchange="updateProgress()">
+        <label for="q${i}_${v}">${v}</label>
+      </div>
+    `).join('')}
+  `;
+  container.appendChild(row);
+});
+
+function updateProgress() {
+  let answered = 0;
+  for(let i=0;i<12;i++){
+    if(document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+  }
+  document.getElementById('answered-count').textContent = `${answered} / 12`;
+  document.getElementById('prog-fill').style.width = (answered/12*100)+'%';
+}
+
+function goTo(idx) {
+  document.querySelectorAll('.section').forEach((s,i) => {
+    s.classList.toggle('active', i===idx);
+  });
+  document.querySelectorAll('.step-btn').forEach((b,i) => {
+    b.classList.toggle('active', i===idx);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function calcScore() {
+  const alert = document.getElementById('incomplete-alert');
+  const vals = [];
+  for(let i=0;i<12;i++){
+    const checked = document.querySelector(`input[name="q${i}"]:checked`);
+    if(!checked){ alert.classList.add('show'); return; }
+    let v = parseInt(checked.value);
+    if(questions[i].reversed) v = 6 - v;
+    vals.push(v);
+  }
+  alert.classList.remove('show');
+
+  const total = vals.reduce((a,b)=>a+b,0) / 12;
+
+  const dimScores = [0,1,2,3].map(d => {
+    const idxs = questions.map((q,i)=>q.dim===d?i:-1).filter(x=>x>=0);
+    return idxs.reduce((s,i)=>s+vals[i],0) / idxs.length;
+  });
+
+  renderResults(total.toFixed(2), dimScores);
+  goTo(2);
+  setTimeout(()=>{
+    dimScores.forEach((sc,i)=>{
+      const bar = document.getElementById('bar-'+i);
+      if(bar) bar.style.width = ((sc-1)/4*100)+'%';
+    });
+  }, 100);
+}
+
+function getBand(score) {
+  if(score >= 4.0) return { cls:'high', label:'מעל הממוצע', emoji:'✦' };
+  if(score >= 3.6) return { cls:'mid',  label:'בטווח הממוצע', emoji:'◈' };
+  return { cls:'low', label:'מתחת לממוצע', emoji:'◇' };
+}
+
+const dimFeedback = [
+  { // Self-esteem
+    high: "את/ה תופס/ת את עצמך כבעל/ת ערך ויכולת. הנטייה שלך היא לקבל ביקורת כהזדמנות לצמיחה — ולא כאיום.",
+    mid:  "תחושת הערך העצמי שלך תלויה הקשר — במצבים מסוימים את/ה בטוח/ה, באחרים מתעוררים ספקות. כדאי לשים לב מתי ובאילו נסיבות זה קורה.",
+    low:  "ספקות עצמיים עשויים להקשות עליך לבקש עזרה, לקחת קרדיט על הצלחות, או לבלוט בחיוב. זהו דפוס שאפשר להכיר ולעבוד עליו — ההכרה עצמה היא הצעד הראשון."
+  },
+  { // Self-efficacy
+    high: "את/ה ניגש/ת למשימות חדשות עם ביטחון. כישלון נתפס אצלך כמידע לשיפור — לא כראיה לחוסר יכולת.",
+    mid:  "בתחומים מוכרים את/ה פועל/ת בביטחון; בתחומים חדשים עשויים לצוץ ספקות לגבי יכולתך. שים/י לב לדפוס הזה בעת קבלת החלטות.",
+    low:  "ייתכן שאת/ה חוסם/ת את עצמך מהתנסויות חדשות מחשש לכישלון — גם כשיש לך את הכלים הנדרשים. חוללות עצמית היא הממד הגמיש ביותר לשינוי, ואתגרים הדרגתיים יכולים לחזק אותה."
+  },
+  { // Locus of control
+    high: "את/ה מרגיש/ה שלמעשיך ולבחירותיך יש השפעה אמיתית על חייך. הנטייה שלך היא להגדיל מאמץ מול קשיים ולא לוותר.",
+    mid:  "לפעמים את/ה פועל/ת מתוך תחושת שליטה, ולפעמים מרגיש/ה ש\"הנסיבות\" מכתיבות את התוצאות. שים/י לב מתי הנטייה לכל אחד מהכיוונים גוברת.",
+    low:  "ייתכן שאת/ה נוטה לייחס תוצאות למזל, לגורל או לאחרים. הכרה בדפוס הזה יכולה לפתוח מרחב לפעולה — גם שינויים קטנים יכולים להוכיח לך שיש לך השפעה."
+  },
+  { // Emotional stability
+    high: "את/ה מגיב/ה לאתגרים ביציבות. לחץ ביצועים לא משבש אותך בקלות, ואת/ה מצליח/ה לשמור על פוקוס גם בסיטואציות מורכבות.",
+    mid:  "בדרך כלל את/ה יציב/ה, אבל מצבי לחץ מתמשכים עלולים לגרות חרדה ותנודות רגשיות. כדאי לזהות מראש את הטריגרים שלך.",
+    low:  "נטייה לתגובתיות רגשית גבוהה עלולה להקשות על קבלת משוב ביקורתי וניהול קונפליקטים. זוהי נטייה אמיתית — אבל היא ניתנת לוויסות עם כלים מתאימים וסביבה תומכת."
+  }
+];
+
+const totalFeedback = {
+  high: "לפי תוצאות השאלון שמילאת, הערכות הליבה שלך גבוהות — את/ה נוטה/ת לפרש סיטואציות בעבודה דרך פריזמה חיובית: הזדמנויות נראות כהזדמנויות, ביקורת מעובדת כמשוב, ואתגרים מעוררים מוטיבציה. מחקרים מראים קשר חזק בין ציון גבוה לשביעות רצון מתמשכת, אף מעבר להחלפת תפקידים.",
+  mid:  "לפי תוצאות השאלון שמילאת, הערכות הליבה שלך נמצאות בטווח הממוצע — תמצא/י את עצמך לפעמים מפרש/ת מצבים בחיוב, ולפעמים עם חששות. הממד/ים עם הציון הנמוך יותר הם המקום שכדאי להכיר לעומק.",
+  low:  "לפי תוצאות השאלון שמילאת, הערכות הליבה שלך נמוכות מהממוצע — חשוב להבין שאין מדובר ב\"גזר דין\". חוללות עצמית, למשל, היא הממד הגמיש ביותר לשינוי יחסית לתכונות אחרות. ההכרה בדפוסים שלך היא עצמה צעד משמעותי."
+};
+
+const implications = [
+  {
+    icon: "🎯",
+    topic: "קבלת אתגרים ומשימות חדשות",
+    high: "נוטה/ת לראות בקידום ובמשימות חדשות הזדמנות מרגשת. מתנדב/ת ומחפש/ת אחריות.",
+    low:  "עשוי/ה להסס לקבל על עצמך אחריות חדשה מחשש שלא תעמוד/י בה — גם כשהיכולות קיימות."
+  },
+  {
+    icon: "💬",
+    topic: "קבלת משוב ביקורתי",
+    high: "מעבד/ת ביקורת כמידע לשיפור, לא כאיום. שומר/ת על יציבות רגשית אחרי שיחה קשה.",
+    low:  "ביקורת עלולה להרגיש כאיום על הערך העצמי — דבר שיוצר הגנתיות או נסיגה. כדאי להתאמן על פרשנות חלופית."
+  },
+  {
+    icon: "🤝",
+    topic: "יחסים עם מנהלים ועמיתים",
+    high: "נוטה/ת לפרש פנייה של מנהל/ת בחיוב — לאמון ופתיחות בתקשורת.",
+    low:  "עשוי/ה לחשוד בכוונות, לפרש הצעות לעזרה כביקורת מוסווית — דפוס שאפשר להפוך למוקד צמיחה."
+  },
+  {
+    icon: "🌊",
+    topic: "התמודדות עם לחץ ועומס",
+    high: "תחת לחץ — שומר/ת על פוקוס ומאמין/ה ביכולת להתגבר. לחץ לא משבש ביצועים בקלות.",
+    low:  "לחץ נוטה לחזק דאגות וספקות. זיהוי הדפוס מאפשר להיערך אליו ולבנות כלי התמודדות."
+  },
+];
+
+function renderResults(total, dimScores) {
+  const totalNum = parseFloat(total);
+  const band = getBand(totalNum);
+  const feedbackKey = band.cls === 'high' ? 'high' : band.cls === 'mid' ? 'mid' : 'low';
+
+  let html = `
+    <div class="result-hero fade-up">
+      <div class="score-label">הציון הכללי שלך</div>
+      <div class="score-number" style="color:${band.cls==='high'?'var(--green)':band.cls==='mid'?'var(--gold)':'var(--red)'}">${total}</div>
+      <div class="score-range">מתוך 5 | ממוצע אוכלוסייה: 3.8–4.0</div>
+      <div class="score-band ${band.cls}">${band.emoji} ${band.label}</div>
+      <div class="score-desc">${totalFeedback[feedbackKey]}</div>
+    </div>
+
+    <div class="section-title fade-up fade-up-d1">פירוט לפי ממדים</div>
+    <div class="dim-results fade-up fade-up-d1">
+  `;
+
+  dimScores.forEach((sc, i) => {
+    const b = getBand(sc);
+    const fk = b.cls === 'high' ? 'high' : b.cls === 'mid' ? 'mid' : 'low';
+    html += `
+      <div class="dim-result-card">
+        <div class="dr-header">
+          <div>
+            <div class="dr-name" style="color:${dimInfo[i].color}">${dimInfo[i].name}</div>
+            <div class="dr-name-en">${dimInfo[i].en}</div>
+          </div>
+          <div class="dr-score" style="color:${dimInfo[i].color}">${sc.toFixed(2)}</div>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="bar-${i}" style="background:${dimInfo[i].color}; width:0%"></div>
+        </div>
+        <div class="dr-feedback">${dimFeedback[i][fk]}</div>
+      </div>
+    `;
+  });
+
+  html += `</div>`;
+
+  // Implications
+  html += `<div class="section-title fade-up fade-up-d2">השלכות אופייניות על חיי העבודה</div>`;
+  html += `<div class="implication-grid fade-up fade-up-d2">`;
+  implications.forEach(impl => {
+    html += `
+      <div class="impl-card">
+        <div class="impl-icon">${impl.icon}</div>
+        <div class="impl-topic">${impl.topic}</div>
+        <div class="impl-high">
+          <div class="impl-tag h">הערכות ליבה גבוהות</div>
+          ${impl.high}
+        </div>
+        <div class="impl-low">
+          <div class="impl-tag l">הערכות ליבה נמוכות</div>
+          ${impl.low}
+        </div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+
+  // Personas
+  html += `
+    <div class="section-title fade-up fade-up-d3">לדוגמה: סיוון ודניאל — אותה סיטואציה, פרשנות שונה</div>
+    <div class="persona-row fade-up fade-up-d3">
+      <div class="persona-card">
+        <div class="persona-header">
+          <div class="persona-avatar high">😊</div>
+          <div>
+            <div class="persona-name">סיוון</div>
+            <div class="persona-sub">הערכות ליבה גבוהות</div>
+          </div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-title">💼 הצעת קידום</div>
+          <div class="scenario-text">"הזדמנות מרגשת לצמיחה. המנהל מאמין בי — אנסה ואצליח."</div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-title">📝 ביקורת במשוב</div>
+          <div class="scenario-text">"מידע יקר. אני יודעת על מה לעבוד ואעשה זאת."</div>
+        </div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-header">
+          <div class="persona-avatar low">😟</div>
+          <div>
+            <div class="persona-name">דניאל</div>
+            <div class="persona-sub">הערכות ליבה נמוכות</div>
+          </div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-title">💼 הצעת קידום</div>
+          <div class="scenario-text">"מסוכן מדי. בטח מנסים לנצל אותי. אולי לא אעמוד בציפיות."</div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-title">📝 ביקורת במשוב</div>
+          <div class="scenario-text">"ראיה שאני לא מספיק טוב. המנהל כנראה אומר לי שאני כישלון."</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Key takeaway
+  html += `
+    <div class="info-card fade-up fade-up-d4" style="border-color: var(--accent); border-right-color: var(--accent);">
+      <h3>💡 הנקודה המרכזית</h3>
+      <p>הערכות ליבה אינן "גזר דין". חוללות עצמית — הממד הגמיש ביותר — ניתנת לחיזוק דרך הצבת אתגרים הדרגתיים, חניכה ומשוב בונה. ההכרה בדפוסים שלך היא עצמה כלי לשינוי.</p>
+    </div>
+    <div class="btn-group" style="margin-top:20px;">
+      <button class="btn btn-secondary" onclick="resetQuiz()">← מלא/י שוב את השאלון</button>
+    </div>
+  `;
+
+  document.getElementById('results-content').innerHTML = html;
+}
+
+function resetQuiz() {
+  document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+  updateProgress();
+  goTo(1);
+}
+</script>
+</body>
+</html>
